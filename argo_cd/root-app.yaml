@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: 'https://github.com/AlexeiNumberOne/tick_streaming_infrastructure'
     targetRevision: HEAD
-    path: agro_cd/apps
+    path: argo_cd/apps
   destination:
     server: 'https://kubernetes.default.svc'
     namespace: argocd

@@ -1,20 +1,22 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: postgres # Уникальное имя app
-  namespace: argocd # Все Application всегда лежат в argocd
+  name: postgres
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
 spec:
   project: default
   source:
     repoURL: 'https://github.com/AlexeiNumberOne/tick_streaming_infrastructure'
     targetRevision: HEAD
-    path: manifests/postgres # Папка в репозитории, где лежат Deployment/StatefulSet для Postgres
+    path: manifests/postgres
   destination:
-    server: 'https://kubernetes.default.svc' # Полный внутренний адрес API кластера
-    namespace: postgres # Целевой namespace для самой базы
+    server: 'https://kubernetes.default.svc'
+    namespace: postgres
   syncPolicy:
     automated:
-      prune: false # Защита от случайного удаления дисков БД
+      prune: false
       selfHeal: true
     syncOptions:
-      - CreateNamespace=true # Автоматически создаст namespace postgres, если его нет
+      - CreateNamespace=true

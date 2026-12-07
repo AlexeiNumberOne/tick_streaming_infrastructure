@@ -11,7 +11,7 @@ spec:
       restartPolicy: OnFailure
       containers:
         - name: init-db-postgres
-          image: ghcr.io/alexeinumberone/tick_streaming/init-db-postgres:x
+          image: ghcr.io/alexeinumberone/tick_streaming/init-db-postgres:sha-5c666b6
           env:
             - name: PG_HOST
               value: "postgres-rw"

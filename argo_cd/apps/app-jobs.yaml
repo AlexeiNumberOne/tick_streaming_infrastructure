@@ -10,7 +10,7 @@ spec:
   source:
     repoURL: 'https://github.com/AlexeiNumberOne/tick_streaming_infrastructure'
     targetRevision: HEAD
-    path: jobs-postgres
+    path: manifests/jobs-postgres
   destination:
     server: 'https://kubernetes.default.svc'
     namespace: postgres

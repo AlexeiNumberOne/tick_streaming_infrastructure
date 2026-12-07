@@ -1,0 +1,45 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: init-db-postgres
+  namespace: postgres
+  
+spec:
+  backoffLimit: 5
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: init-db-postgres
+          image: ghcr.io/alexeinumberone/tick_streaming/init-db-postgres:sha-804b105
+          env:
+            - name: PG_HOST
+              value: "postgres-rw"
+            - name: PG_PORT
+              value: 5432
+            - name: PG_USER
+              value: "admin"
+            - name: PG_PASS
+              value: "admin"
+            - name: PG_NAME
+              value: "tick_streaming"
+            - name: GOOSE_DBSTRING
+              value: "postgresql://admin:admin@postgres-rw:5432/tick_streaming?sslmode=disable"
+            - name: CONFIG_PATH
+              value: '/db-init/config'
+          
+          volumeMounts:
+            - name: sources-volume
+              mountPath: /db-init/config
+              readOnly: true
+
+      volumes:
+        - name: sources-volume
+          configMap:
+            name: config-sources
+
+
+
+
+
+

@@ -1,11 +1,12 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: init-db-postgres
+  name: insert_data
   namespace: postgres
   annotations:
-    argocd.argoproj.io/sync-options: Force=true
-    config-hash: "d4b43aefc1a915f1cbbf873ed753d00681feb03b156c5e931c1fee6f65037c66"
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+    argocd.argoproj.io/sync-wave: "1"
 
 spec:
   backoffLimit: 5

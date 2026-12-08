@@ -3,9 +3,14 @@ kind: Kustomization
 
 namespace: postgres
 
+resources:
+  - job.yaml
+
 configMapGenerator:
   - name: config-sources
     files:
       - ../../config/sources.json
     options:
       disableNameSuffixHash: true
+      annotations:
+        argocd.argoproj.io/sync-wave: "-1" 

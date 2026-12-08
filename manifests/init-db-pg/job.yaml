@@ -4,9 +4,10 @@ metadata:
   name: init-db-postgres
   namespace: postgres
   annotations:
+    argocd.argoproj.io/sync-wave: "1"
     argocd.argoproj.io/sync-options: Replace=true
     config-hash: "PLACEHOLDER"
-    
+
 spec:
   backoffLimit: 5
   template:

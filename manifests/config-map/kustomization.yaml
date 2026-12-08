@@ -12,5 +12,3 @@ configMapGenerator:
       - ../../config/sources.json
     options:
       disableNameSuffixHash: true
-      annotations:
-        argocd.argoproj.io/sync-wave: "0"

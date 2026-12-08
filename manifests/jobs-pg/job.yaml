@@ -4,7 +4,6 @@ metadata:
   name: init-db-postgres
   namespace: postgres
   annotations:
-    argocd.argoproj.io/sync-wave: "1"
     argocd.argoproj.io/sync-options: Force=true
     config-hash: "d4b43aefc1a915f1cbbf873ed753d00681feb03b156c5e931c1fee6f65037c66"
 

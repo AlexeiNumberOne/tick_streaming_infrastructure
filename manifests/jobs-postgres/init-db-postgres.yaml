@@ -3,6 +3,8 @@ kind: Job
 metadata:
   name: init-db-postgres
   namespace: postgres
+  annotations:
+    argocd.argoproj.io/sync-options: Force=true
   
 spec:
   backoffLimit: 5
@@ -26,7 +28,7 @@ spec:
             - name: GOOSE_DBSTRING
               value: "postgresql://admin:admin@postgres-rw:5432/tick_streaming?sslmode=disable"
             - name: CONFIG_PATH
-              value: '/db-init/config'
+              value: '/db-init/config/sources.json'
           
           volumeMounts:
             - name: sources-volume

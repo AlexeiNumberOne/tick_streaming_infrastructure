@@ -31,9 +31,9 @@ jobs:
         run: |
           # замена строки config-hash: "..." на новую
           sed -i -E "s|(config-hash: ).*|\1\"${{ steps.hash.outputs.hash }}\"|" \
-            manifests/init-db-pg/job.yaml
+            manifests/jobs-pg/job.yaml
           echo "--- result ---"
-          grep 'config-hash' manifests/init-db-pg/job.yaml
+          grep 'config-hash' manifests/jobs-pg/job.yaml
 
       - name: Commit and push
         run: |
@@ -45,7 +45,7 @@ jobs:
             exit 0
           fi
 
-          git add manifests/init-db-pg/job.yaml
+          git add manifests/jobs-pg/job.yaml
           git commit -m "chore(init-db-pg): bump config-hash to ${{ steps.hash.outputs.hash }}"
           git push
           

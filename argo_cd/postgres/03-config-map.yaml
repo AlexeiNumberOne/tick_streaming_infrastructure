@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: init-db-pg
+  name: config-map
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-wave: "3"
@@ -10,7 +10,7 @@ spec:
   source:
     repoURL: 'https://github.com/AlexeiNumberOne/tick_streaming_infrastructure'
     targetRevision: HEAD
-    path: manifests/init-db-pg
+    path: manifests/config-map
   destination:
     server: 'https://kubernetes.default.svc'
     namespace: postgres

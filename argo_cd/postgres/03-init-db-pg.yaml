@@ -11,8 +11,6 @@ spec:
     repoURL: 'https://github.com/AlexeiNumberOne/tick_streaming_infrastructure'
     targetRevision: HEAD
     path: manifests/init-db-pg
-    kustomize:
-      loadRestrictor: LoadRestrictionsNone
   destination:
     server: 'https://kubernetes.default.svc'
     namespace: postgres

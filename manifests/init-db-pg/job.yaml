@@ -5,7 +5,7 @@ metadata:
   namespace: postgres
   annotations:
     argocd.argoproj.io/sync-wave: "1"
-    argocd.argoproj.io/sync-options: Replace=true
+    argocd.argoproj.io/sync-options: Force=true
     config-hash: "dd6a2a1047f9c900c6fea832a965f0d07a3d5b7859181a5b4415e42eff1b1a7d"
 
 spec:

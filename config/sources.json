@@ -4,7 +4,7 @@
     {
       "name": "binance",
       "markets": [
-        {"type": "spot", "enable": true},
+        {"type": "spot", "enable": false},
         {"type": "swap", "enable": false},
         {"type": "option", "enable": false},
         {"type": "future", "enable": false}

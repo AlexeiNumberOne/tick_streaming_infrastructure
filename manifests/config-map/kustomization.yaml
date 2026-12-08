@@ -3,9 +3,6 @@ kind: Kustomization
 
 namespace: postgres
 
-resources:
-  - job.yaml
-
 configMapGenerator:
   - name: config-sources
     files:
